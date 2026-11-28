@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local & editor artifacts
+.vscode/
+.sf/
+.dist/
+*.local
+
+# Environment & logs
+.env
+.env.*
+!.env.example
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Vercel
+.DS_Store
+Thumbs.db
+.vercel/
