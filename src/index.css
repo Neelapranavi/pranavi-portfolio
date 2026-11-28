@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #080909;
+    --bg-charcoal: #101110;
+    --bg-graphite: #161817;
+    --bg-surface: #1b1d1c;
+    --border-hairline: rgba(242, 244, 240, 0.09);
+    --border-strong: rgba(242, 244, 240, 0.18);
+    --text-primary: #f2f4f0;
+    --text-secondary: #a2a89f;
+    --text-muted: #697067;
+    --accent-lime: #c8ff00;
+    --accent-lime-dim: rgba(200, 255, 0, 0.12);
+    --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-lime);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Subtle lab grain overlay */
+.lab-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Subtle engineering grid */
+.lab-grid-bg {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(242, 244, 240, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 244, 240, 0.035) 1px, transparent 1px);
+}
+
+/* Subtle lime glow for active controls */
+.lime-glow {
+  box-shadow: 0 0 24px -4px rgba(200, 255, 0, 0.25);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080909;
+}
+::-webkit-scrollbar-thumb {
+  background: #232624;
+  border: 1px solid #303431;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b403c;
+}
